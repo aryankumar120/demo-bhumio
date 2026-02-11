@@ -45,6 +45,10 @@ _No build tools or external installs are required._
 - Record cards show attempt counts, delayed-success badges, and a timestamped history of events.
 - Helper text under the button reminds users that duplicates are blocked while processing.
 
+## Product
+<img width="1470" height="833" alt="Screenshot 2026-02-11 at 11 29 44 AM" src="https://github.com/user-attachments/assets/a6381368-de6a-4873-9e74-75291e659f9e" />
+
+
 ## Files
 - `index.html` — markup and layout.
 - `styles.css` — purposeful styling with gradients, badges, and responsive layout.
