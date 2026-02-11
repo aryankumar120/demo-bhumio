@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Eventually Consistent Form</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="page">
+      <header class="hero">
+        <p class="eyebrow">Eventually consistent demo</p>
+        <h1>Submit once, trust the retries.</h1>
+        <p class="lede">
+          The form captures an email and an amount, simulates flaky backends, and
+          keeps the UI aligned with reality—no duplicate records, clear states,
+          automatic retries.
+        </p>
+      </header>
+
+      <section class="panel">
+        <div class="panel__header">
+          <div>
+            <p class="label">Create record</p>
+            <h2>Resilient submission</h2>
+          </div>
+          <div id="statusBar" class="status-pill status-pill--idle">Idle</div>
+        </div>
+
+        <form id="submissionForm" class="form">
+          <label class="field">
+            <span>Email</span>
+            <input
+              type="email"
+              name="email"
+              id="email"
+              placeholder="alex@example.com"
+              required
+            />
+          </label>
+          <label class="field">
+            <span>Amount</span>
+            <div class="currency">
+              <span>$</span>
+              <input
+                type="number"
+                name="amount"
+                id="amount"
+                min="0"
+                step="0.01"
+                placeholder="50.00"
+                required
+              />
+            </div>
+          </label>
+
+          <button type="submit" id="submitButton">Submit once</button>
+          <p id="helperText" class="helper">We prevent duplicate submissions automatically.</p>
+        </form>
+      </section>
+
+      <section class="panel">
+        <div class="panel__header">
+          <div>
+            <p class="label">Timeline</p>
+            <h2>Submission history</h2>
+          </div>
+        </div>
+        <div id="recordList" class="record-list">
+          <p class="muted">No submissions yet. Fire one off to see retries.</p>
+        </div>
+      </section>
+    </main>
+
+    <div id="toast" class="toast" aria-live="polite"></div>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
